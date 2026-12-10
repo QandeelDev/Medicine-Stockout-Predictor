@@ -1,0 +1,22 @@
+
+# Virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Trained model files
+*.pkl
+*.joblib
+
+# Local databases
+*.db
+
+# Environment variables and secrets
+.env
+.streamlit/secrets.toml
+
+# Private raw data
+data/raw/*
+!data/raw/.gitkeep
