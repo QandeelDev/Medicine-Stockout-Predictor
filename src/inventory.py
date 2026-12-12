@@ -52,34 +52,64 @@ def get_live_inventory_data():
         connection.close()
 
     if inventory.empty:
-        raise ValueError("No medicine inventory found in database.")
+        raise ValueError("No medicine inventory found.")
 
     if deliveries.empty:
-        raise ValueError("No delivery records found in database.")
+        raise ValueError("No delivery records found.")
 
     deliveries["delivery_date"] = pd.to_datetime(
-        deliveries["delivery_date"]
+        deliveries["delivery_date"],
+        errors="coerce"
     )
 
-    # Select the most recent delivery for each medicine.
+    deliveries = deliveries.dropna(subset=["delivery_date"])
+
     latest_deliveries = (
         deliveries
-        .drop_duplicates(
-            subset=["medicine_id"],
-            keep="first"
-        )
+        .drop_duplicates(subset=["medicine_id"], keep="first")
         .copy()
     )
+
+    if latest_deliveries.empty:
+        raise ValueError("No valid delivery dates found.")
 
     return inventory, latest_deliveries
 
 
 # ==================================================
-# STOCK-OUT RISK CALCULATION
+# FRESHNESS CLASSIFICATION
+# ==================================================
+
+def classify_freshness(data_through, reference_date):
+    """Classify sales data freshness against the current date."""
+
+    data_date = pd.to_datetime(data_through, errors="coerce")
+
+    if pd.isna(data_date):
+        return "INVALID DATE"
+
+    age_days = (
+        reference_date - data_date.normalize()
+    ).days
+
+    if age_days < 0:
+        return "INVALID DATE"
+
+    if age_days <= 3:
+        return "FRESH"
+
+    if age_days <= 7:
+        return "AGING"
+
+    return "STALE"
+
+
+# ==================================================
+# STOCK-OUT RISK REPORT
 # ==================================================
 
 def generate_stockout_report():
-    """Generate stock-out risk report using live database inventory."""
+    """Generate a freshness-aware stock-out risk report."""
 
     if not PREDICTION_FILE.exists():
         raise FileNotFoundError(
@@ -92,23 +122,45 @@ def generate_stockout_report():
     if predictions.empty:
         raise ValueError("No predictions available.")
 
+    required_columns = {
+        "medicine_id",
+        "medicine_name",
+        "forecast_date",
+        "data_through",
+        "predicted_demand"
+    }
+
+    missing_columns = required_columns - set(predictions.columns)
+
+    if missing_columns:
+        raise ValueError(
+            f"Prediction file is missing columns: {sorted(missing_columns)}"
+        )
+
+    if predictions["medicine_id"].duplicated().any():
+        raise ValueError(
+            "Multiple forecasts found for the same medicine. "
+            "Check the prediction file before continuing."
+        )
+
     inventory, deliveries = get_live_inventory_data()
 
-    # Remove stock from prediction CSV.
-    # SQLite is the authoritative source of current stock.
     predictions = predictions.drop(
         columns=["current_stock"],
         errors="ignore"
     )
 
-    # Combine predictions with live inventory.
+    # ==================================================
+    # MERGE INVENTORY AND DELIVERY DATA
+    # ==================================================
+
     report = predictions.merge(
         inventory,
         on=["medicine_id", "medicine_name"],
-        how="left"
+        how="left",
+        validate="one_to_one"
     )
 
-    # Add latest delivery information.
     report = report.merge(
         deliveries[
             [
@@ -119,19 +171,17 @@ def generate_stockout_report():
             ]
         ],
         on="medicine_id",
-        how="left"
+        how="left",
+        validate="one_to_one"
     )
 
-    # Validate required information.
     if report["current_stock"].isna().any():
         missing = report.loc[
             report["current_stock"].isna(),
             "medicine_name"
         ].tolist()
 
-        raise ValueError(
-            f"Missing inventory for: {missing}"
-        )
+        raise ValueError(f"Missing inventory for: {missing}")
 
     if report["lead_time_days"].isna().any():
         missing = report.loc[
@@ -139,49 +189,90 @@ def generate_stockout_report():
             "medicine_name"
         ].tolist()
 
-        raise ValueError(
-            f"Missing delivery information for: {missing}"
+        raise ValueError(f"Missing delivery information for: {missing}")
+
+    # ==================================================
+    # NUMERICAL VALIDATION
+    # ==================================================
+
+    numeric_columns = [
+        "current_stock",
+        "predicted_demand",
+        "lead_time_days"
+    ]
+
+    for column in numeric_columns:
+        report[column] = pd.to_numeric(
+            report[column],
+            errors="coerce"
         )
 
-    # Convert numerical columns.
-    report["current_stock"] = report["current_stock"].astype(int)
-    report["predicted_demand"] = report["predicted_demand"].astype(int)
-    report["lead_time_days"] = report["lead_time_days"].astype(int)
+    if report[numeric_columns].isna().any().any():
+        raise ValueError("Missing or invalid numerical values found.")
 
     if (report["current_stock"] < 0).any():
         raise ValueError("Negative inventory stock found.")
 
+    if (report["predicted_demand"] < 0).any():
+        raise ValueError("Negative predicted demand found.")
+
     if (report["lead_time_days"] < 1).any():
         raise ValueError("Invalid supplier lead time found.")
+
+    report["current_stock"] = report["current_stock"].astype(int)
+    report["predicted_demand"] = report["predicted_demand"].astype(int)
+    report["lead_time_days"] = report["lead_time_days"].astype(int)
+
+    # ==================================================
+    # DATA FRESHNESS
+    # ==================================================
+
+    report["data_through"] = pd.to_datetime(
+        report["data_through"],
+        errors="coerce"
+    )
+
+    if report["data_through"].isna().any():
+        raise ValueError("Invalid sales data dates found.")
+
+    # Use the actual current system date.
+    reference_date = pd.Timestamp.now().normalize()
+
+    report["data_age_days"] = (
+        reference_date - report["data_through"].dt.normalize()
+    ).dt.days
+
+    # Use one function for all freshness classifications.
+    report["forecast_freshness"] = report["data_through"].apply(
+        lambda data_date: classify_freshness(
+            data_date,
+            reference_date
+        )
+    )
 
     # ==================================================
     # DEMAND AND REORDER CALCULATIONS
     # ==================================================
 
-    # Estimated demand during supplier lead time.
     report["expected_lead_time_demand"] = (
         report["predicted_demand"] * report["lead_time_days"]
     )
 
-    # Two additional days of demand as safety stock.
+    # Heuristic: two additional days of predicted demand.
     report["safety_stock"] = (
         report["predicted_demand"] * 2
     )
 
-    # Total stock required.
     report["required_stock"] = (
         report["expected_lead_time_demand"]
         + report["safety_stock"]
     )
 
-    # Estimated shortage.
     report["shortage_quantity"] = (
         report["required_stock"] - report["current_stock"]
     ).clip(lower=0)
 
-    report["reorder_quantity"] = (
-        report["shortage_quantity"]
-    )
+    report["reorder_quantity"] = report["shortage_quantity"]
 
     # ==================================================
     # RISK CLASSIFICATION
@@ -189,14 +280,20 @@ def generate_stockout_report():
 
     def classify_risk(row):
 
+        freshness = row["forecast_freshness"]
+
+        # Do not present stale or invalid forecasts as
+        # reliable current stock-out risk estimates.
+        if freshness in ["STALE", "INVALID DATE"]:
+            return "STALE DATA"
+
         if row["current_stock"] <= row["expected_lead_time_demand"]:
             return "HIGH RISK"
 
-        elif row["current_stock"] <= row["required_stock"]:
+        if row["current_stock"] <= row["required_stock"]:
             return "MEDIUM RISK"
 
-        else:
-            return "LOW RISK"
+        return "LOW RISK"
 
     report["stockout_risk"] = report.apply(
         classify_risk,
@@ -204,7 +301,7 @@ def generate_stockout_report():
     )
 
     # ==================================================
-    # DATA SOURCE INFORMATION
+    # INVENTORY SOURCE INFORMATION
     # ==================================================
 
     stock_source_notes = {
@@ -227,14 +324,16 @@ def generate_stockout_report():
         .fillna("Inventory source recorded in database")
     )
 
-    report["forecast_freshness"] = (
-        "Sales data through "
-        + report["data_through"].astype(str)
-    )
-
     # ==================================================
     # FINAL REPORT
     # ==================================================
+
+    report["forecast_freshness"] = (
+        report["forecast_freshness"]
+        + " ("
+        + report["data_age_days"].astype(str)
+        + " days old)"
+    )
 
     report = report[
         [
@@ -242,6 +341,7 @@ def generate_stockout_report():
             "medicine_name",
             "forecast_date",
             "data_through",
+            "data_age_days",
             "forecast_freshness",
             "predicted_demand",
             "supplier_name",
@@ -257,7 +357,6 @@ def generate_stockout_report():
         ]
     ]
 
-    # Save CSV report.
     REPORT_FILE.parent.mkdir(
         parents=True,
         exist_ok=True
@@ -269,7 +368,7 @@ def generate_stockout_report():
     )
 
     # ==================================================
-    # SAVE PREDICTIONS IN SQLITE
+    # SAVE PREDICTIONS SAFELY
     # ==================================================
 
     connection = sqlite3.connect(DATABASE_PATH)
@@ -286,6 +385,13 @@ def generate_stockout_report():
                 reorder_quantity
             )
             VALUES (?, ?, ?, ?, ?)
+
+            ON CONFLICT(medicine_id, forecast_date)
+            DO UPDATE SET
+                predicted_demand = excluded.predicted_demand,
+                stockout_risk = excluded.stockout_risk,
+                reorder_quantity = excluded.reorder_quantity,
+                prediction_created_at = CURRENT_TIMESTAMP
         """, report[
             [
                 "medicine_id",
@@ -314,18 +420,23 @@ def generate_stockout_report():
 
     print(report.to_string(index=False))
 
-    print("\nRISK SUMMARY")
+    print("\nFRESHNESS SUMMARY")
     print("-" * 40)
 
     print(
-        report["stockout_risk"].value_counts()
+        report["forecast_freshness"]
+        .str.extract(r"^(FRESH|AGING|STALE|INVALID DATE)")[0]
+        .value_counts()
     )
 
+    print("\nRISK SUMMARY")
+    print("-" * 40)
+
+    print(report["stockout_risk"].value_counts())
+
     print("\nTOTAL MEDICINES:", len(report))
-
     print("\nREPORT SAVED:", REPORT_FILE)
-
-    print("Prediction records saved in SQLite.")
+    print("Prediction history updated safely in SQLite.")
 
 
 # ==================================================
