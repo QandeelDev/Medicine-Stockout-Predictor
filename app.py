@@ -1,8 +1,6 @@
 
 from pathlib import Path
 import sqlite3
-import sys
-import subprocess
 from datetime import date
 
 import pandas as pd
@@ -27,83 +25,27 @@ OUTPUT_DIR = BASE_DIR / "outputs"
 PREDICTION_FILE = OUTPUT_DIR / "next_day_predictions.csv"
 RISK_FILE = OUTPUT_DIR / "stockout_risk_report.csv"
 MODEL_FILE = OUTPUT_DIR / "model_comparison.csv"
+CSS_FILE = BASE_DIR / "assets" / "style.css"
 
 
 # =========================================================
-# CUSTOM DESIGN
+# PROFESSIONAL DESIGN THEME
 # =========================================================
 
-st.markdown("""
-<style>
-    .main {
-        background-color: #f7f9fc;
-    }
+def load_css():
+    if CSS_FILE.exists():
+        with open(CSS_FILE, "r", encoding="utf-8") as file:
+            css = file.read()
 
-    [data-testid="stSidebar"] {
-        background-color: #10243a;
-    }
+        st.markdown(
+            f"<style>{css}</style>",
+            unsafe_allow_html=True
+        )
+    else:
+        st.warning("Professional CSS theme file was not found.")
 
-    [data-testid="stSidebar"] * {
-        color: white !important;
-    }
 
-    .main-title {
-        font-size: 30px;
-        font-weight: 700;
-        color: #15324b;
-        margin-bottom: 5px;
-    }
-
-    .sub-title {
-        color: #64748b;
-        font-size: 15px;
-        margin-bottom: 25px;
-    }
-
-    .metric-card {
-        background: white;
-        padding: 20px;
-        border-radius: 12px;
-        border: 1px solid #e5eaf0;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    }
-
-    .metric-label {
-        color: #64748b;
-        font-size: 14px;
-    }
-
-    .metric-value {
-        color: #15324b;
-        font-size: 27px;
-        font-weight: 700;
-        margin-top: 5px;
-    }
-
-    .section-heading {
-        color: #15324b;
-        font-size: 21px;
-        font-weight: 700;
-        margin-top: 20px;
-        margin-bottom: 12px;
-    }
-
-    div[data-testid="stMetric"] {
-        background: white;
-        padding: 15px;
-        border: 1px solid #e5eaf0;
-        border-radius: 10px;
-    }
-
-    .notice {
-        background: #eef5fb;
-        padding: 13px;
-        border-radius: 8px;
-        color: #24445f;
-        font-size: 14px;
-    }
-</style>
-""", unsafe_allow_html=True)
+load_css()
 
 
 # =========================================================
@@ -163,6 +105,7 @@ def get_data(table):
     try:
         with get_connection() as conn:
             return pd.read_sql_query(queries[table], conn)
+
     except Exception as error:
         st.error(f"Database error: {error}")
         return pd.DataFrame()
@@ -183,10 +126,14 @@ def update_medicine_stock(medicine_id, quantity, operation):
 
             if operation == "Add":
                 new_stock = current_stock + quantity
+
             elif operation == "Remove":
                 if quantity > current_stock:
-                    return False, "Cannot remove more units than available stock."
+                    return False, (
+                        "Cannot remove more units than available stock."
+                    )
                 new_stock = current_stock - quantity
+
             else:
                 new_stock = quantity
 
@@ -226,7 +173,9 @@ def record_sale(medicine_id, sale_date, quantity, unit_price):
                 return False, "Quantity must be greater than zero."
 
             if quantity > current_stock:
-                return False, f"Insufficient stock. Available: {current_stock}"
+                return False, (
+                    f"Insufficient stock. Available: {current_stock}"
+                )
 
             conn.execute(
                 """
@@ -299,6 +248,7 @@ def load_csv(file_path):
     try:
         if file_path.exists():
             return pd.read_csv(file_path)
+
     except Exception as error:
         st.warning(f"Could not read {file_path.name}: {error}")
 
@@ -311,11 +261,12 @@ def load_csv(file_path):
 
 def page_heading(title, description):
     st.markdown(
-        f'<div class="main-title">{title}</div>',
-        unsafe_allow_html=True
-    )
-    st.markdown(
-        f'<div class="sub-title">{description}</div>',
+        f"""
+        <div class="page-heading">
+            <div class="page-heading-title">{title}</div>
+            <div class="page-heading-description">{description}</div>
+        </div>
+        """,
         unsafe_allow_html=True
     )
 
@@ -327,38 +278,103 @@ def section_title(title):
     )
 
 
-def metric_card(label, value):
-    st.markdown(f"""
-        <div class="metric-card">
-            <div class="metric-label">{label}</div>
+def metric_card(label, value, icon="📊", detail=""):
+    st.markdown(
+        f"""
+        <div class="custom-metric-card">
+            <div class="metric-top">
+                <span class="metric-label">{label}</span>
+                <span class="metric-icon">{icon}</span>
+            </div>
             <div class="metric-value">{value}</div>
+            <div class="metric-detail">{detail}</div>
         </div>
-    """, unsafe_allow_html=True)
+        """,
+        unsafe_allow_html=True
+    )
+
+
+def notice_box(message, warning=False):
+    css_class = "warning-notice" if warning else "notice"
+
+    st.markdown(
+        f'<div class="{css_class}">{message}</div>',
+        unsafe_allow_html=True
+    )
+
+
+def show_table(data):
+    if data.empty:
+        st.info("No records available.")
+    else:
+        st.dataframe(
+            data,
+            width="stretch",
+            hide_index=True
+        )
+
+
+# =========================================================
+# DATA FRESHNESS CLASSIFICATION
+# =========================================================
+
+def classify_data_age(age):
+    if pd.isna(age):
+        return "UNKNOWN"
+
+    age = int(age)
+
+    if age <= 3:
+        return "FRESH"
+
+    elif age <= 7:
+        return "AGING"
+
+    return "STALE"
 
 
 def add_freshness_column(data):
-    """Compare each medicine's data date with the latest date in the report."""
+    """
+    FRESH: 0-3 days old
+    AGING: 4-7 days old
+    STALE: More than 7 days old
+    """
+
     data = data.copy()
 
-    if "data_through" not in data.columns or data.empty:
+    if data.empty or "data_through" not in data.columns:
         return data
 
     data["data_through"] = pd.to_datetime(
-        data["data_through"], errors="coerce"
+        data["data_through"],
+        errors="coerce"
     )
 
-    latest_date = data["data_through"].max()
+    today = pd.Timestamp(date.today())
 
-    if pd.isna(latest_date):
-        data["data_status"] = "Unknown"
-    else:
-        data["data_status"] = data["data_through"].apply(
-            lambda value: (
-                "Latest available"
-                if pd.notna(value) and value == latest_date
-                else "Older data"
-            )
+    if "data_age_days" in data.columns:
+        data["data_age_days"] = pd.to_numeric(
+            data["data_age_days"],
+            errors="coerce"
         )
+    else:
+        data["data_age_days"] = (
+            today - data["data_through"].dt.normalize()
+        ).dt.days
+
+    data["data_status"] = data["data_age_days"].apply(
+        classify_data_age
+    )
+
+    data["forecast_freshness"] = data.apply(
+        lambda row: (
+            f"{row['data_status']} "
+            f"({int(row['data_age_days'])} days old)"
+            if pd.notna(row["data_age_days"])
+            else "UNKNOWN"
+        ),
+        axis=1
+    )
 
     return data
 
@@ -366,9 +382,49 @@ def add_freshness_column(data):
 def get_risk_column(data):
     if "stockout_risk" in data.columns:
         return "stockout_risk"
+
     if "risk_level" in data.columns:
         return "risk_level"
+
     return None
+
+
+def get_risk_counts(data, risk_column):
+    if data.empty or not risk_column:
+        return {
+            "HIGH RISK": 0,
+            "MEDIUM RISK": 0,
+            "LOW RISK": 0,
+            "STALE DATA": 0
+        }
+
+    values = data[risk_column].astype(str).str.upper()
+
+    return {
+        "HIGH RISK": int((values == "HIGH RISK").sum()),
+        "MEDIUM RISK": int((values == "MEDIUM RISK").sum()),
+        "LOW RISK": int((values == "LOW RISK").sum()),
+        "STALE DATA": int((values == "STALE DATA").sum())
+    }
+
+
+def get_freshness_counts(data):
+    if data.empty or "data_status" not in data.columns:
+        return {
+            "FRESH": 0,
+            "AGING": 0,
+            "STALE": 0,
+            "UNKNOWN": 0
+        }
+
+    values = data["data_status"].astype(str).str.upper()
+
+    return {
+        "FRESH": int((values == "FRESH").sum()),
+        "AGING": int((values == "AGING").sum()),
+        "STALE": int((values == "STALE").sum()),
+        "UNKNOWN": int((values == "UNKNOWN").sum())
+    }
 
 
 # =========================================================
@@ -392,9 +448,23 @@ risk_report = add_freshness_column(risk_report)
 # SIDEBAR NAVIGATION
 # =========================================================
 
-st.sidebar.title("💊 Medicine Predictor")
-st.sidebar.caption("Medicine Stock-out Prediction System")
+st.sidebar.markdown(
+    """
+    <div class="sidebar-brand">
+        <div class="sidebar-logo">💊</div>
+        <div class="sidebar-brand-title">Medicine Predictor</div>
+        <div class="sidebar-brand-subtitle">AI Inventory Intelligence</div>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
 st.sidebar.markdown("---")
+
+st.sidebar.markdown(
+    '<div class="sidebar-menu-label">MAIN MENU</div>',
+    unsafe_allow_html=True
+)
 
 menu = st.sidebar.radio(
     "MAIN MENU",
@@ -406,11 +476,21 @@ menu = st.sidebar.radio(
         "Demand Prediction",
         "Stock-out Risk Analysis",
         "Reports & Model Evaluation"
-    ]
+    ],
+    label_visibility="collapsed"
 )
 
 st.sidebar.markdown("---")
-st.sidebar.caption("AI-based Medicine Demand & Inventory Management")
+
+st.sidebar.markdown(
+    """
+    <div class="sidebar-footer">
+        <div>Healthcare Analytics</div>
+        <small>Demand Forecasting & Inventory Management</small>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
 
 # =========================================================
@@ -419,9 +499,21 @@ st.sidebar.caption("AI-based Medicine Demand & Inventory Management")
 
 if menu == "Dashboard":
 
-    page_heading(
-        "Dashboard",
-        "Overview of medicine inventory, sales and stock-out risk."
+    st.markdown(
+        f"""
+        <div class="dashboard-hero">
+            <div class="hero-content">
+                <div class="hero-eyebrow">HEALTHCARE INVENTORY INTELLIGENCE</div>
+                <div class="hero-title">Medicine Stock-out Predictor</div>
+                <div class="hero-description">
+                    Monitor inventory, understand medicine demand
+                    and identify potential stock-out risks.
+                </div>
+            </div>
+            <div class="hero-icon">💊</div>
+        </div>
+        """,
+        unsafe_allow_html=True
     )
 
     if medicines.empty:
@@ -433,51 +525,145 @@ if menu == "Dashboard":
     total_sales = len(sales)
     total_deliveries = len(deliveries)
 
+    section_title("Inventory Overview")
+
     col1, col2, col3, col4 = st.columns(4)
 
     with col1:
-        metric_card("Total Medicines", total_medicines)
+        metric_card(
+            "Total Medicines",
+            f"{total_medicines:,}",
+            "💊",
+            "Registered medicines"
+        )
 
     with col2:
-        metric_card("Available Stock", f"{total_stock:,} units")
+        metric_card(
+            "Available Stock",
+            f"{total_stock:,}",
+            "📦",
+            "Total units in inventory"
+        )
 
     with col3:
-        metric_card("Sales Records", f"{total_sales:,}")
+        metric_card(
+            "Sales Records",
+            f"{total_sales:,}",
+            "🧾",
+            "Recorded transactions"
+        )
 
     with col4:
-        metric_card("Delivery Records", f"{total_deliveries:,}")
+        metric_card(
+            "Delivery Records",
+            f"{total_deliveries:,}",
+            "🚚",
+            "Supplier transactions"
+        )
 
     st.markdown("")
 
-    # Risk distribution
+    # RISK OVERVIEW
+
     section_title("Stock-out Risk Overview")
 
     risk_column = get_risk_column(risk_report)
 
     if not risk_report.empty and risk_column:
-        risk_counts = (
-            risk_report[risk_column]
-            .astype(str)
-            .str.upper()
-            .value_counts()
-        )
 
-        high_risk = int(risk_counts.get("HIGH RISK", 0))
-        medium_risk = int(risk_counts.get("MEDIUM RISK", 0))
-        low_risk = int(risk_counts.get("LOW RISK", 0))
+        risk_counts = get_risk_counts(risk_report, risk_column)
 
-        c1, c2, c3 = st.columns(3)
+        r1, r2, r3, r4 = st.columns(4)
 
-        with c1:
-            st.metric("High Risk", high_risk)
+        with r1:
+            metric_card(
+                "High Risk",
+                risk_counts["HIGH RISK"],
+                "🔴",
+                "Requires attention"
+            )
 
-        with c2:
-            st.metric("Medium Risk", medium_risk)
+        with r2:
+            metric_card(
+                "Medium Risk",
+                risk_counts["MEDIUM RISK"],
+                "🟠",
+                "Monitor inventory"
+            )
 
-        with c3:
-            st.metric("Low Risk", low_risk)
+        with r3:
+            metric_card(
+                "Low Risk",
+                risk_counts["LOW RISK"],
+                "🟢",
+                "Lower estimated risk"
+            )
 
-        st.bar_chart(risk_counts)
+        with r4:
+            metric_card(
+                "Stale Data",
+                risk_counts["STALE DATA"],
+                "⏳",
+                "Requires data updates"
+            )
+
+        chart_col, freshness_col = st.columns(2)
+
+        with chart_col:
+            section_title("Risk Distribution")
+
+            risk_chart = pd.DataFrame(
+                {
+                    "Medicines": [
+                        risk_counts["HIGH RISK"],
+                        risk_counts["MEDIUM RISK"],
+                        risk_counts["LOW RISK"],
+                        risk_counts["STALE DATA"]
+                    ]
+                },
+                index=[
+                    "High Risk",
+                    "Medium Risk",
+                    "Low Risk",
+                    "Stale Data"
+                ]
+            )
+
+            st.bar_chart(
+                risk_chart,
+                horizontal=True
+            )
+
+        with freshness_col:
+            section_title("Data Freshness")
+
+            freshness_counts = get_freshness_counts(risk_report)
+
+            freshness_chart = pd.DataFrame(
+                {
+                    "Medicines": [
+                        freshness_counts["FRESH"],
+                        freshness_counts["AGING"],
+                        freshness_counts["STALE"],
+                        freshness_counts["UNKNOWN"]
+                    ]
+                },
+                index=["Fresh", "Aging", "Stale", "Unknown"]
+            )
+
+            st.bar_chart(
+                freshness_chart,
+                horizontal=True
+            )
+
+        if risk_counts["STALE DATA"] > 0:
+            notice_box(
+                f"{risk_counts['STALE DATA']} medicine forecasts use "
+                "stale sales data. Update their sales history and "
+                "regenerate predictions before relying on their risk "
+                "assessments.",
+                warning=True
+            )
 
     else:
         st.info(
@@ -485,44 +671,76 @@ if menu == "Dashboard":
             "and inventory analysis scripts first."
         )
 
-    # Monthly sales
-    section_title("Monthly Sales Trend")
+    # SALES AND CATEGORY ANALYTICS
 
-    if not sales.empty:
-        sales["sale_date"] = pd.to_datetime(
-            sales["sale_date"], errors="coerce"
-        )
+    section_title("Business Analytics")
 
-        monthly_sales = (
-            sales.dropna(subset=["sale_date"])
-            .set_index("sale_date")
-            .resample("ME")["quantity_sold"]
-            .sum()
-        )
+    chart1, chart2 = st.columns(2)
 
-        if not monthly_sales.empty:
-            st.line_chart(monthly_sales)
+    with chart1:
+        section_title("Monthly Sales Trend")
+
+        if not sales.empty:
+
+            sales_chart_data = sales.copy()
+
+            sales_chart_data["sale_date"] = pd.to_datetime(
+                sales_chart_data["sale_date"],
+                errors="coerce"
+            )
+
+            monthly_sales = (
+                sales_chart_data.dropna(subset=["sale_date"])
+                .set_index("sale_date")
+                .resample("ME")["quantity_sold"]
+                .sum()
+            )
+
+            if not monthly_sales.empty:
+                st.line_chart(monthly_sales)
+
+            else:
+                st.info("No monthly sales data available.")
+
         else:
-            st.info("No monthly sales data available.")
-    else:
-        st.info("No sales records available.")
+            st.info("No sales records available.")
 
-    # Medicine categories
-    section_title("Medicine Categories")
+    with chart2:
+        section_title("Medicine Categories")
 
-    if "category" in medicines.columns:
-        category_counts = medicines["category"].value_counts()
-        st.bar_chart(category_counts)
+        if "category" in medicines.columns:
+            category_counts = medicines["category"].value_counts()
 
-    # High-risk alerts
+            if not category_counts.empty:
+                st.bar_chart(
+                    category_counts,
+                    horizontal=True
+                )
+            else:
+                st.info("No category information available.")
+
+        else:
+            st.info("Medicine categories are not available.")
+
+    # HIGH RISK ALERTS
+
     section_title("High-Risk Medicine Alerts")
 
     if not risk_report.empty and risk_column:
+
         high_alerts = risk_report[
-            risk_report[risk_column].astype(str).str.upper() == "HIGH RISK"
+            risk_report[risk_column].astype(str).str.upper()
+            == "HIGH RISK"
         ]
 
         if not high_alerts.empty:
+
+            notice_box(
+                f"{len(high_alerts)} medicine records are currently "
+                "classified as high risk by the model.",
+                warning=True
+            )
+
             display_columns = [
                 column for column in [
                     "medicine_id",
@@ -532,20 +750,31 @@ if menu == "Dashboard":
                     "expected_lead_time_demand",
                     "shortage_quantity",
                     "reorder_quantity",
-                    "data_through"
+                    "data_through",
+                    "forecast_freshness"
                 ]
                 if column in high_alerts.columns
             ]
 
-            st.dataframe(
-                high_alerts[display_columns],
-                use_container_width=True,
-                hide_index=True
-            )
+            show_table(high_alerts[display_columns])
+
         else:
-            st.success("No high-risk medicines in the current risk report.")
+            st.success(
+                "No high-risk medicines in the current risk report."
+            )
+
     else:
         st.info("Risk report is not available.")
+
+    st.markdown(
+        """
+        <div class="dashboard-footer">
+            Medicine Stock-out Predictor
+            <span>AI-based Demand Forecasting & Inventory Analysis</span>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
 
 # =========================================================
@@ -556,7 +785,7 @@ elif menu == "Medicine Inventory":
 
     page_heading(
         "Medicine Inventory",
-        "View and manage available medicine stock."
+        "View, search and manage available medicine stock."
     )
 
     if medicines.empty:
@@ -572,14 +801,20 @@ elif menu == "Medicine Inventory":
         categories = ["All"] + sorted(
             medicines["category"].dropna().astype(str).unique().tolist()
         )
-        selected_category = st.selectbox("Filter by category", categories)
+
+        selected_category = st.selectbox(
+            "Filter by category",
+            categories
+        )
 
     filtered = medicines.copy()
 
     if search:
         filtered = filtered[
             filtered["medicine_name"].astype(str).str.contains(
-                search, case=False, na=False
+                search,
+                case=False,
+                na=False
             )
         ]
 
@@ -588,17 +823,16 @@ elif menu == "Medicine Inventory":
             filtered["category"] == selected_category
         ]
 
-    st.dataframe(
-        filtered,
-        use_container_width=True,
-        hide_index=True
-    )
+    section_title("Medicine Records")
+
+    show_table(filtered)
 
     section_title("Update Medicine Stock")
 
     medicine_options = medicines["medicine_id"].tolist()
 
     with st.form("stock_update_form"):
+
         selected_id = st.selectbox(
             "Select medicine",
             medicine_options,
@@ -622,20 +856,19 @@ elif menu == "Medicine Inventory":
         submitted = st.form_submit_button("Update Stock")
 
         if submitted:
-            if quantity < 0:
-                st.error("Quantity cannot be negative.")
-            else:
-                success, message = update_medicine_stock(
-                    selected_id,
-                    int(quantity),
-                    operation
-                )
 
-                if success:
-                    st.success(message)
-                    st.rerun()
-                else:
-                    st.error(message)
+            success, message = update_medicine_stock(
+                selected_id,
+                int(quantity),
+                operation
+            )
+
+            if success:
+                st.success(message)
+                st.rerun()
+
+            else:
+                st.error(message)
 
 
 # =========================================================
@@ -656,6 +889,7 @@ elif menu == "Sales Management":
     section_title("Record a New Sale")
 
     with st.form("sale_form"):
+
         selected_id = st.selectbox(
             "Select medicine",
             medicines["medicine_id"].tolist(),
@@ -670,10 +904,14 @@ elif menu == "Sales Management":
         ].iloc[0]
 
         st.caption(
-            f"Available stock: {int(selected_medicine['current_stock'])} units"
+            f"Available stock: "
+            f"{int(selected_medicine['current_stock'])} units"
         )
 
-        sale_date = st.date_input("Sale date", value=date.today())
+        sale_date = st.date_input(
+            "Sale date",
+            value=date.today()
+        )
 
         quantity = st.number_input(
             "Quantity sold",
@@ -691,6 +929,7 @@ elif menu == "Sales Management":
         submitted = st.form_submit_button("Record Sale")
 
         if submitted:
+
             success, message = record_sale(
                 selected_id,
                 sale_date,
@@ -701,13 +940,16 @@ elif menu == "Sales Management":
             if success:
                 st.success(message)
                 st.rerun()
+
             else:
                 st.error(message)
 
     section_title("Sales Summary")
 
     if not sales.empty:
+
         total_quantity = int(sales["quantity_sold"].sum())
+
         total_amount = (
             sales["quantity_sold"] * sales["unit_price"]
         ).sum()
@@ -715,18 +957,24 @@ elif menu == "Sales Management":
         c1, c2 = st.columns(2)
 
         with c1:
-            st.metric("Total Units Sold", f"{total_quantity:,}")
+            metric_card(
+                "Total Units Sold",
+                f"{total_quantity:,}",
+                "📦",
+                "Across recorded transactions"
+            )
 
         with c2:
-            st.metric("Total Sales Amount", f"Rs. {total_amount:,.2f}")
+            metric_card(
+                "Total Sales Amount",
+                f"Rs. {total_amount:,.2f}",
+                "💰",
+                "Calculated from recorded sales"
+            )
 
         section_title("Sales History")
 
-        st.dataframe(
-            sales,
-            use_container_width=True,
-            hide_index=True
-        )
+        show_table(sales)
 
         st.download_button(
             "Download Sales CSV",
@@ -734,6 +982,7 @@ elif menu == "Sales Management":
             file_name="sales_history.csv",
             mime="text/csv"
         )
+
     else:
         st.info("No sales records available.")
 
@@ -756,6 +1005,7 @@ elif menu == "Supplier & Deliveries":
     section_title("Record a New Delivery")
 
     with st.form("delivery_form"):
+
         selected_id = st.selectbox(
             "Select medicine",
             medicines["medicine_id"].tolist(),
@@ -788,8 +1038,10 @@ elif menu == "Supplier & Deliveries":
         submitted = st.form_submit_button("Record Delivery")
 
         if submitted:
+
             if not supplier_name.strip():
                 st.error("Please enter the supplier name.")
+
             else:
                 success, message = record_delivery(
                     selected_id,
@@ -802,17 +1054,15 @@ elif menu == "Supplier & Deliveries":
                 if success:
                     st.success(message)
                     st.rerun()
+
                 else:
                     st.error(message)
 
     section_title("Delivery History")
 
     if not deliveries.empty:
-        st.dataframe(
-            deliveries,
-            use_container_width=True,
-            hide_index=True
-        )
+
+        show_table(deliveries)
 
         st.download_button(
             "Download Delivery CSV",
@@ -820,6 +1070,7 @@ elif menu == "Supplier & Deliveries":
             file_name="delivery_history.csv",
             mime="text/csv"
         )
+
     else:
         st.info("No delivery records available.")
 
@@ -843,33 +1094,53 @@ elif menu == "Demand Prediction":
 
     total_predictions = len(prediction_report)
 
-    if "data_status" in prediction_report.columns:
-        latest_count = int(
-            (prediction_report["data_status"] == "Latest available").sum()
-        )
-        older_count = total_predictions - latest_count
-    else:
-        latest_count = 0
-        older_count = 0
+    freshness_counts = get_freshness_counts(prediction_report)
 
-    c1, c2, c3 = st.columns(3)
+    c1, c2, c3, c4 = st.columns(4)
 
     with c1:
-        st.metric("Total Forecasts", total_predictions)
+        metric_card(
+            "Total Forecasts",
+            total_predictions,
+            "🔮",
+            "Available prediction records"
+        )
 
     with c2:
-        st.metric("Latest Available Data", latest_count)
+        metric_card(
+            "Fresh Data",
+            freshness_counts["FRESH"],
+            "🟢",
+            "0–3 days old"
+        )
 
     with c3:
-        st.metric("Older Data Records", older_count)
+        metric_card(
+            "Aging Data",
+            freshness_counts["AGING"],
+            "🟠",
+            "4–7 days old"
+        )
 
-    st.markdown("""
-    <div class="notice">
-        Forecast freshness matters. Each medicine's prediction uses its
-        own latest available sales history. A forecast based on older data
-        should not be treated as a current forecast.
-    </div>
-    """, unsafe_allow_html=True)
+    with c4:
+        metric_card(
+            "Stale Data",
+            freshness_counts["STALE"],
+            "🔴",
+            "More than 7 days old"
+        )
+
+    notice_box(
+        "Forecast freshness matters. Each medicine's prediction uses "
+        "its own latest available sales history. A forecast based on "
+        "old data should not be treated as a current forecast."
+    )
+
+    if freshness_counts["STALE"] > 0:
+        st.warning(
+            f"{freshness_counts['STALE']} forecasts are based on stale "
+            "data. Refresh their sales history before relying on them."
+        )
 
     section_title("Medicine Demand Forecasts")
 
@@ -879,27 +1150,29 @@ elif menu == "Demand Prediction":
             "medicine_name",
             "forecast_date",
             "data_through",
+            "data_age_days",
             "data_status",
+            "forecast_freshness",
             "predicted_demand",
             "current_stock"
         ]
         if column in prediction_report.columns
     ]
 
-    st.dataframe(
-        prediction_report[display_columns],
-        use_container_width=True,
-        hide_index=True
-    )
+    show_table(prediction_report[display_columns])
 
     if "predicted_demand" in prediction_report.columns:
+
         section_title("Predicted Demand by Medicine")
 
         chart_data = prediction_report[
             ["medicine_name", "predicted_demand"]
         ].set_index("medicine_name")
 
-        st.bar_chart(chart_data)
+        st.bar_chart(
+            chart_data,
+            horizontal=True
+        )
 
     st.download_button(
         "Download Demand Prediction CSV",
@@ -934,30 +1207,55 @@ elif menu == "Stock-out Risk Analysis":
         )
         st.stop()
 
-    risk_values = risk_report[risk_column].astype(str).str.upper()
+    risk_counts = get_risk_counts(risk_report, risk_column)
 
-    high_count = int((risk_values == "HIGH RISK").sum())
-    medium_count = int((risk_values == "MEDIUM RISK").sum())
-    low_count = int((risk_values == "LOW RISK").sum())
-
-    c1, c2, c3 = st.columns(3)
+    c1, c2, c3, c4 = st.columns(4)
 
     with c1:
-        st.metric("High Risk", high_count)
+        metric_card(
+            "High Risk",
+            risk_counts["HIGH RISK"],
+            "🔴",
+            "Requires attention"
+        )
 
     with c2:
-        st.metric("Medium Risk", medium_count)
+        metric_card(
+            "Medium Risk",
+            risk_counts["MEDIUM RISK"],
+            "🟠",
+            "Monitor inventory"
+        )
 
     with c3:
-        st.metric("Low Risk", low_count)
+        metric_card(
+            "Low Risk",
+            risk_counts["LOW RISK"],
+            "🟢",
+            "Lower estimated risk"
+        )
 
-    st.markdown("""
-    <div class="notice">
-        Risk levels are model-based estimates, not confirmed stock-outs.
-        The current calculation assumes daily demand remains constant
-        throughout the supplier lead time.
-    </div>
-    """, unsafe_allow_html=True)
+    with c4:
+        metric_card(
+            "Stale Data",
+            risk_counts["STALE DATA"],
+            "⏳",
+            "Requires data updates"
+        )
+
+    notice_box(
+        "Risk levels are model-based estimates, not confirmed stock-outs. "
+        "The current calculation assumes daily demand remains constant "
+        "throughout the supplier lead time."
+    )
+
+    if risk_counts["STALE DATA"] > 0:
+        notice_box(
+            "Some forecasts use stale sales data. Their risk assessments "
+            "are not current and should not be treated as reliable "
+            "inventory recommendations until updated.",
+            warning=True
+        )
 
     section_title("Stock-out Risk Report")
 
@@ -967,7 +1265,9 @@ elif menu == "Stock-out Risk Analysis":
             "medicine_name",
             "forecast_date",
             "data_through",
+            "data_age_days",
             "data_status",
+            "forecast_freshness",
             "predicted_demand",
             "supplier_name",
             "lead_time_days",
@@ -983,26 +1283,50 @@ elif menu == "Stock-out Risk Analysis":
         if column in risk_report.columns
     ]
 
-    st.dataframe(
-        risk_report[display_columns],
-        use_container_width=True,
-        hide_index=True
-    )
+    show_table(risk_report[display_columns])
 
     section_title("High-Risk Medicines")
+
+    risk_values = risk_report[risk_column].astype(str).str.upper()
 
     high_risk_data = risk_report[
         risk_values == "HIGH RISK"
     ]
 
     if not high_risk_data.empty:
-        st.dataframe(
-            high_risk_data[display_columns],
-            use_container_width=True,
-            hide_index=True
-        )
+        show_table(high_risk_data[display_columns])
     else:
         st.success("No high-risk medicines in this report.")
+
+    section_title("Medicines Requiring Data Updates")
+
+    stale_data = risk_report[
+        risk_values == "STALE DATA"
+    ]
+
+    if not stale_data.empty:
+
+        stale_columns = [
+            column for column in [
+                "medicine_id",
+                "medicine_name",
+                "data_through",
+                "data_age_days",
+                "forecast_freshness",
+                "forecast_date"
+            ]
+            if column in stale_data.columns
+        ]
+
+        show_table(stale_data[stale_columns])
+
+        st.warning(
+            "Update the sales records for these medicines and regenerate "
+            "the demand and inventory reports."
+        )
+
+    else:
+        st.success("No stale-data records found.")
 
     st.download_button(
         "Download Stock-out Risk Report",
@@ -1026,11 +1350,8 @@ elif menu == "Reports & Model Evaluation":
     section_title("Model Comparison")
 
     if not model_metrics.empty:
-        st.dataframe(
-            model_metrics,
-            use_container_width=True,
-            hide_index=True
-        )
+
+        show_table(model_metrics)
 
         st.download_button(
             "Download Model Comparison",
@@ -1038,24 +1359,28 @@ elif menu == "Reports & Model Evaluation":
             file_name="model_comparison.csv",
             mime="text/csv"
         )
+
     else:
         st.warning("Model comparison file not found.")
 
     section_title("Understanding Evaluation Metrics")
 
     with st.expander("Mean Absolute Error (MAE)"):
+
         st.write(
             "MAE measures the average absolute difference between "
             "actual demand and predicted demand. Lower MAE is better."
         )
 
     with st.expander("Root Mean Squared Error (RMSE)"):
+
         st.write(
             "RMSE measures prediction error while giving larger errors "
             "more influence. Lower RMSE is better."
         )
 
     with st.expander("R-squared (R²)"):
+
         st.write(
             "R² indicates how much variation in the target is explained "
             "by the model. A value closer to 1 generally indicates a "
@@ -1071,15 +1396,17 @@ elif menu == "Reports & Model Evaluation":
     ]
 
     for report_name, report_path in reports:
+
         if report_path.exists():
             st.success(f"{report_name}: Available")
+
         else:
             st.warning(f"{report_name}: Not generated yet")
 
     st.markdown("---")
 
     st.markdown("""
-    **Important project limitation**
+    **Important project limitations**
 
     The model was trained using a synthetic dataset created for this
     project. Its evaluation metrics describe performance on that
@@ -1088,6 +1415,10 @@ elif menu == "Reports & Model Evaluation":
     New sales entered through this application are stored in SQLite.
     They can be used as prediction inputs, but the trained model is
     not automatically retrained when new records are entered.
+
+    Inventory risk calculations assume daily demand remains constant
+    throughout the supplier lead time. Safety stock is based on a
+    heuristic and has not been validated using real pharmacy data.
     """)
 
 
@@ -1095,9 +1426,12 @@ elif menu == "Reports & Model Evaluation":
 # FOOTER
 # =========================================================
 
-st.markdown("---")
-
-st.caption(
-    "Medicine Stock-out Predictor | AI-based Demand Forecasting "
-    "& Inventory Risk Analysis"
+st.markdown(
+    """
+    <div class="app-footer">
+        <strong>Medicine Stock-out Predictor</strong>
+        <span>AI-based Demand Forecasting & Inventory Risk Analysis</span>
+    </div>
+    """,
+    unsafe_allow_html=True
 )
