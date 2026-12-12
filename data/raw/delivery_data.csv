@@ -1,0 +1,505 @@
+delivery_date,medicine_id,medicine_name,quantity_received,supplier_name,lead_time_days
+2024-12-14,M001,Paracetamol,884,HealthCare Distributors,8
+2025-01-13,M001,Paracetamol,661,HealthCare Distributors,10
+2025-02-12,M001,Paracetamol,493,Prime Medical Suppliers,8
+2025-03-14,M001,Paracetamol,357,City Pharma Wholesale,6
+2025-04-13,M001,Paracetamol,911,HealthCare Distributors,2
+2025-05-13,M001,Paracetamol,393,HealthCare Distributors,9
+2025-06-12,M001,Paracetamol,750,National Pharma,3
+2025-07-12,M001,Paracetamol,815,City Pharma Wholesale,5
+2025-08-11,M001,Paracetamol,621,MedSupply Pakistan,7
+2025-09-10,M001,Paracetamol,688,HealthCare Distributors,5
+2025-10-10,M001,Paracetamol,448,HealthCare Distributors,3
+2025-11-09,M001,Paracetamol,878,City Pharma Wholesale,6
+2025-12-09,M001,Paracetamol,735,MedSupply Pakistan,4
+2026-01-08,M001,Paracetamol,353,MedSupply Pakistan,5
+2026-02-07,M001,Paracetamol,789,National Pharma,9
+2026-03-09,M001,Paracetamol,468,City Pharma Wholesale,2
+2026-04-08,M001,Paracetamol,826,National Pharma,10
+2026-05-08,M001,Paracetamol,498,HealthCare Distributors,8
+2026-06-07,M001,Paracetamol,688,MedSupply Pakistan,8
+2026-07-07,M001,Paracetamol,891,Prime Medical Suppliers,10
+2026-08-06,M001,Paracetamol,371,MedSupply Pakistan,9
+2026-09-05,M001,Paracetamol,583,Prime Medical Suppliers,9
+2026-10-05,M001,Paracetamol,474,Prime Medical Suppliers,9
+2026-11-04,M001,Paracetamol,614,National Pharma,3
+2024-12-14,M002,Ibuprofen,433,MedSupply Pakistan,2
+2025-01-13,M002,Ibuprofen,720,Prime Medical Suppliers,8
+2025-02-12,M002,Ibuprofen,588,HealthCare Distributors,6
+2025-03-14,M002,Ibuprofen,504,Prime Medical Suppliers,4
+2025-04-13,M002,Ibuprofen,339,MedSupply Pakistan,4
+2025-05-13,M002,Ibuprofen,850,Prime Medical Suppliers,10
+2025-06-12,M002,Ibuprofen,796,City Pharma Wholesale,4
+2025-07-12,M002,Ibuprofen,773,City Pharma Wholesale,10
+2025-08-11,M002,Ibuprofen,336,HealthCare Distributors,3
+2025-09-10,M002,Ibuprofen,618,National Pharma,5
+2025-10-10,M002,Ibuprofen,970,HealthCare Distributors,6
+2025-11-09,M002,Ibuprofen,528,HealthCare Distributors,9
+2025-12-09,M002,Ibuprofen,786,HealthCare Distributors,10
+2026-01-08,M002,Ibuprofen,430,City Pharma Wholesale,3
+2026-02-07,M002,Ibuprofen,735,Prime Medical Suppliers,4
+2026-03-09,M002,Ibuprofen,651,MedSupply Pakistan,6
+2026-04-08,M002,Ibuprofen,496,City Pharma Wholesale,9
+2026-05-08,M002,Ibuprofen,618,MedSupply Pakistan,10
+2026-06-07,M002,Ibuprofen,997,HealthCare Distributors,9
+2026-07-07,M002,Ibuprofen,935,City Pharma Wholesale,3
+2026-08-06,M002,Ibuprofen,400,MedSupply Pakistan,4
+2026-09-05,M002,Ibuprofen,655,National Pharma,7
+2026-10-05,M002,Ibuprofen,421,HealthCare Distributors,3
+2026-11-04,M002,Ibuprofen,601,City Pharma Wholesale,9
+2024-12-14,M003,Amoxicillin,490,MedSupply Pakistan,10
+2025-01-13,M003,Amoxicillin,749,HealthCare Distributors,5
+2025-02-12,M003,Amoxicillin,973,HealthCare Distributors,7
+2025-03-14,M003,Amoxicillin,992,National Pharma,2
+2025-04-13,M003,Amoxicillin,936,Prime Medical Suppliers,4
+2025-05-13,M003,Amoxicillin,788,Prime Medical Suppliers,4
+2025-06-12,M003,Amoxicillin,983,City Pharma Wholesale,5
+2025-07-12,M003,Amoxicillin,531,Prime Medical Suppliers,6
+2025-08-11,M003,Amoxicillin,888,National Pharma,2
+2025-09-10,M003,Amoxicillin,547,National Pharma,5
+2025-10-10,M003,Amoxicillin,969,MedSupply Pakistan,4
+2025-11-09,M003,Amoxicillin,550,HealthCare Distributors,8
+2025-12-09,M003,Amoxicillin,478,City Pharma Wholesale,4
+2026-01-08,M003,Amoxicillin,693,Prime Medical Suppliers,9
+2026-02-07,M003,Amoxicillin,617,National Pharma,4
+2026-03-09,M003,Amoxicillin,678,National Pharma,9
+2026-04-08,M003,Amoxicillin,920,MedSupply Pakistan,8
+2026-05-08,M003,Amoxicillin,418,MedSupply Pakistan,3
+2026-06-07,M003,Amoxicillin,965,National Pharma,4
+2026-07-07,M003,Amoxicillin,873,City Pharma Wholesale,5
+2026-08-06,M003,Amoxicillin,872,City Pharma Wholesale,4
+2026-09-05,M003,Amoxicillin,785,National Pharma,5
+2026-10-05,M003,Amoxicillin,410,MedSupply Pakistan,2
+2026-11-04,M003,Amoxicillin,973,MedSupply Pakistan,6
+2024-12-14,M004,Azithromycin,772,National Pharma,3
+2025-01-13,M004,Azithromycin,687,MedSupply Pakistan,8
+2025-02-12,M004,Azithromycin,469,City Pharma Wholesale,6
+2025-03-14,M004,Azithromycin,957,City Pharma Wholesale,5
+2025-04-13,M004,Azithromycin,940,MedSupply Pakistan,5
+2025-05-13,M004,Azithromycin,703,Prime Medical Suppliers,3
+2025-06-12,M004,Azithromycin,555,HealthCare Distributors,9
+2025-07-12,M004,Azithromycin,835,City Pharma Wholesale,4
+2025-08-11,M004,Azithromycin,345,HealthCare Distributors,9
+2025-09-10,M004,Azithromycin,354,National Pharma,9
+2025-10-10,M004,Azithromycin,571,Prime Medical Suppliers,7
+2025-11-09,M004,Azithromycin,410,City Pharma Wholesale,3
+2025-12-09,M004,Azithromycin,574,City Pharma Wholesale,9
+2026-01-08,M004,Azithromycin,362,HealthCare Distributors,10
+2026-02-07,M004,Azithromycin,409,City Pharma Wholesale,3
+2026-03-09,M004,Azithromycin,818,National Pharma,8
+2026-04-08,M004,Azithromycin,600,City Pharma Wholesale,2
+2026-05-08,M004,Azithromycin,760,National Pharma,5
+2026-06-07,M004,Azithromycin,591,National Pharma,4
+2026-07-07,M004,Azithromycin,483,National Pharma,6
+2026-08-06,M004,Azithromycin,561,HealthCare Distributors,6
+2026-09-05,M004,Azithromycin,813,MedSupply Pakistan,6
+2026-10-05,M004,Azithromycin,661,Prime Medical Suppliers,10
+2026-11-04,M004,Azithromycin,959,HealthCare Distributors,9
+2024-12-14,M005,Cetirizine,881,National Pharma,4
+2025-01-13,M005,Cetirizine,650,Prime Medical Suppliers,9
+2025-02-12,M005,Cetirizine,432,Prime Medical Suppliers,6
+2025-03-14,M005,Cetirizine,586,Prime Medical Suppliers,8
+2025-04-13,M005,Cetirizine,948,National Pharma,6
+2025-05-13,M005,Cetirizine,388,National Pharma,3
+2025-06-12,M005,Cetirizine,332,National Pharma,9
+2025-07-12,M005,Cetirizine,697,City Pharma Wholesale,9
+2025-08-11,M005,Cetirizine,624,MedSupply Pakistan,8
+2025-09-10,M005,Cetirizine,318,HealthCare Distributors,5
+2025-10-10,M005,Cetirizine,669,Prime Medical Suppliers,9
+2025-11-09,M005,Cetirizine,694,National Pharma,8
+2025-12-09,M005,Cetirizine,712,Prime Medical Suppliers,7
+2026-01-08,M005,Cetirizine,578,National Pharma,4
+2026-02-07,M005,Cetirizine,309,City Pharma Wholesale,9
+2026-03-09,M005,Cetirizine,347,Prime Medical Suppliers,8
+2026-04-08,M005,Cetirizine,325,City Pharma Wholesale,5
+2026-05-08,M005,Cetirizine,977,HealthCare Distributors,7
+2026-06-07,M005,Cetirizine,563,HealthCare Distributors,7
+2026-07-07,M005,Cetirizine,553,MedSupply Pakistan,4
+2026-08-06,M005,Cetirizine,625,MedSupply Pakistan,5
+2026-09-05,M005,Cetirizine,417,City Pharma Wholesale,7
+2026-10-05,M005,Cetirizine,948,City Pharma Wholesale,7
+2026-11-04,M005,Cetirizine,497,MedSupply Pakistan,5
+2024-12-14,M006,Loratadine,428,Prime Medical Suppliers,2
+2025-01-13,M006,Loratadine,300,HealthCare Distributors,7
+2025-02-12,M006,Loratadine,893,Prime Medical Suppliers,4
+2025-03-14,M006,Loratadine,970,National Pharma,5
+2025-04-13,M006,Loratadine,680,Prime Medical Suppliers,2
+2025-05-13,M006,Loratadine,580,HealthCare Distributors,9
+2025-06-12,M006,Loratadine,618,MedSupply Pakistan,9
+2025-07-12,M006,Loratadine,702,MedSupply Pakistan,8
+2025-08-11,M006,Loratadine,977,City Pharma Wholesale,5
+2025-09-10,M006,Loratadine,957,HealthCare Distributors,8
+2025-10-10,M006,Loratadine,674,Prime Medical Suppliers,6
+2025-11-09,M006,Loratadine,839,National Pharma,3
+2025-12-09,M006,Loratadine,399,City Pharma Wholesale,5
+2026-01-08,M006,Loratadine,935,City Pharma Wholesale,5
+2026-02-07,M006,Loratadine,424,MedSupply Pakistan,6
+2026-03-09,M006,Loratadine,805,MedSupply Pakistan,6
+2026-04-08,M006,Loratadine,763,National Pharma,7
+2026-05-08,M006,Loratadine,608,Prime Medical Suppliers,10
+2026-06-07,M006,Loratadine,502,Prime Medical Suppliers,8
+2026-07-07,M006,Loratadine,406,HealthCare Distributors,10
+2026-08-06,M006,Loratadine,875,HealthCare Distributors,7
+2026-09-05,M006,Loratadine,987,National Pharma,6
+2026-10-05,M006,Loratadine,610,HealthCare Distributors,2
+2026-11-04,M006,Loratadine,352,HealthCare Distributors,8
+2024-12-14,M007,Omeprazole,668,City Pharma Wholesale,6
+2025-01-13,M007,Omeprazole,586,Prime Medical Suppliers,3
+2025-02-12,M007,Omeprazole,386,MedSupply Pakistan,6
+2025-03-14,M007,Omeprazole,580,National Pharma,2
+2025-04-13,M007,Omeprazole,495,HealthCare Distributors,3
+2025-05-13,M007,Omeprazole,667,City Pharma Wholesale,10
+2025-06-12,M007,Omeprazole,665,HealthCare Distributors,5
+2025-07-12,M007,Omeprazole,695,National Pharma,6
+2025-08-11,M007,Omeprazole,896,MedSupply Pakistan,3
+2025-09-10,M007,Omeprazole,992,HealthCare Distributors,6
+2025-10-10,M007,Omeprazole,698,National Pharma,3
+2025-11-09,M007,Omeprazole,450,MedSupply Pakistan,6
+2025-12-09,M007,Omeprazole,365,MedSupply Pakistan,8
+2026-01-08,M007,Omeprazole,712,HealthCare Distributors,9
+2026-02-07,M007,Omeprazole,970,MedSupply Pakistan,3
+2026-03-09,M007,Omeprazole,514,MedSupply Pakistan,4
+2026-04-08,M007,Omeprazole,860,HealthCare Distributors,4
+2026-05-08,M007,Omeprazole,316,Prime Medical Suppliers,2
+2026-06-07,M007,Omeprazole,955,Prime Medical Suppliers,9
+2026-07-07,M007,Omeprazole,978,Prime Medical Suppliers,2
+2026-08-06,M007,Omeprazole,485,Prime Medical Suppliers,10
+2026-09-05,M007,Omeprazole,721,MedSupply Pakistan,4
+2026-10-05,M007,Omeprazole,866,National Pharma,4
+2026-11-04,M007,Omeprazole,624,National Pharma,4
+2024-12-14,M008,Pantoprazole,326,City Pharma Wholesale,6
+2025-01-13,M008,Pantoprazole,844,HealthCare Distributors,10
+2025-02-12,M008,Pantoprazole,416,Prime Medical Suppliers,3
+2025-03-14,M008,Pantoprazole,359,HealthCare Distributors,7
+2025-04-13,M008,Pantoprazole,528,Prime Medical Suppliers,8
+2025-05-13,M008,Pantoprazole,368,City Pharma Wholesale,3
+2025-06-12,M008,Pantoprazole,522,City Pharma Wholesale,9
+2025-07-12,M008,Pantoprazole,510,National Pharma,7
+2025-08-11,M008,Pantoprazole,561,City Pharma Wholesale,2
+2025-09-10,M008,Pantoprazole,362,Prime Medical Suppliers,10
+2025-10-10,M008,Pantoprazole,716,City Pharma Wholesale,7
+2025-11-09,M008,Pantoprazole,607,National Pharma,3
+2025-12-09,M008,Pantoprazole,352,Prime Medical Suppliers,8
+2026-01-08,M008,Pantoprazole,785,National Pharma,10
+2026-02-07,M008,Pantoprazole,671,National Pharma,6
+2026-03-09,M008,Pantoprazole,953,National Pharma,9
+2026-04-08,M008,Pantoprazole,550,National Pharma,8
+2026-05-08,M008,Pantoprazole,931,National Pharma,4
+2026-06-07,M008,Pantoprazole,829,City Pharma Wholesale,2
+2026-07-07,M008,Pantoprazole,784,Prime Medical Suppliers,5
+2026-08-06,M008,Pantoprazole,955,City Pharma Wholesale,3
+2026-09-05,M008,Pantoprazole,537,National Pharma,7
+2026-10-05,M008,Pantoprazole,408,MedSupply Pakistan,8
+2026-11-04,M008,Pantoprazole,966,National Pharma,4
+2024-12-14,M009,Metformin,937,HealthCare Distributors,10
+2025-01-13,M009,Metformin,438,City Pharma Wholesale,3
+2025-02-12,M009,Metformin,922,Prime Medical Suppliers,5
+2025-03-14,M009,Metformin,437,Prime Medical Suppliers,8
+2025-04-13,M009,Metformin,697,City Pharma Wholesale,6
+2025-05-13,M009,Metformin,616,National Pharma,9
+2025-06-12,M009,Metformin,989,HealthCare Distributors,6
+2025-07-12,M009,Metformin,566,Prime Medical Suppliers,8
+2025-08-11,M009,Metformin,346,City Pharma Wholesale,10
+2025-09-10,M009,Metformin,667,National Pharma,2
+2025-10-10,M009,Metformin,954,MedSupply Pakistan,5
+2025-11-09,M009,Metformin,638,MedSupply Pakistan,6
+2025-12-09,M009,Metformin,630,HealthCare Distributors,4
+2026-01-08,M009,Metformin,829,HealthCare Distributors,7
+2026-02-07,M009,Metformin,542,HealthCare Distributors,3
+2026-03-09,M009,Metformin,662,MedSupply Pakistan,8
+2026-04-08,M009,Metformin,910,City Pharma Wholesale,5
+2026-05-08,M009,Metformin,432,HealthCare Distributors,10
+2026-06-07,M009,Metformin,594,Prime Medical Suppliers,9
+2026-07-07,M009,Metformin,744,City Pharma Wholesale,6
+2026-08-06,M009,Metformin,711,National Pharma,7
+2026-09-05,M009,Metformin,620,National Pharma,3
+2026-10-05,M009,Metformin,498,HealthCare Distributors,5
+2026-11-04,M009,Metformin,515,MedSupply Pakistan,3
+2024-12-14,M010,Glimepiride,866,City Pharma Wholesale,4
+2025-01-13,M010,Glimepiride,331,National Pharma,9
+2025-02-12,M010,Glimepiride,710,City Pharma Wholesale,4
+2025-03-14,M010,Glimepiride,862,HealthCare Distributors,3
+2025-04-13,M010,Glimepiride,751,Prime Medical Suppliers,2
+2025-05-13,M010,Glimepiride,900,MedSupply Pakistan,8
+2025-06-12,M010,Glimepiride,813,National Pharma,9
+2025-07-12,M010,Glimepiride,418,Prime Medical Suppliers,5
+2025-08-11,M010,Glimepiride,804,City Pharma Wholesale,6
+2025-09-10,M010,Glimepiride,765,National Pharma,7
+2025-10-10,M010,Glimepiride,801,MedSupply Pakistan,2
+2025-11-09,M010,Glimepiride,809,MedSupply Pakistan,3
+2025-12-09,M010,Glimepiride,710,Prime Medical Suppliers,7
+2026-01-08,M010,Glimepiride,974,Prime Medical Suppliers,4
+2026-02-07,M010,Glimepiride,495,HealthCare Distributors,5
+2026-03-09,M010,Glimepiride,664,Prime Medical Suppliers,5
+2026-04-08,M010,Glimepiride,704,Prime Medical Suppliers,3
+2026-05-08,M010,Glimepiride,690,National Pharma,2
+2026-06-07,M010,Glimepiride,528,MedSupply Pakistan,2
+2026-07-07,M010,Glimepiride,524,HealthCare Distributors,10
+2026-08-06,M010,Glimepiride,811,City Pharma Wholesale,9
+2026-09-05,M010,Glimepiride,822,City Pharma Wholesale,7
+2026-10-05,M010,Glimepiride,837,Prime Medical Suppliers,6
+2026-11-04,M010,Glimepiride,382,National Pharma,8
+2024-12-14,M011,Amlodipine,848,City Pharma Wholesale,5
+2025-01-13,M011,Amlodipine,937,National Pharma,3
+2025-02-12,M011,Amlodipine,750,City Pharma Wholesale,2
+2025-03-14,M011,Amlodipine,542,Prime Medical Suppliers,5
+2025-04-13,M011,Amlodipine,887,HealthCare Distributors,10
+2025-05-13,M011,Amlodipine,325,Prime Medical Suppliers,3
+2025-06-12,M011,Amlodipine,427,City Pharma Wholesale,10
+2025-07-12,M011,Amlodipine,633,Prime Medical Suppliers,5
+2025-08-11,M011,Amlodipine,870,City Pharma Wholesale,9
+2025-09-10,M011,Amlodipine,440,Prime Medical Suppliers,2
+2025-10-10,M011,Amlodipine,350,National Pharma,8
+2025-11-09,M011,Amlodipine,704,HealthCare Distributors,7
+2025-12-09,M011,Amlodipine,964,National Pharma,7
+2026-01-08,M011,Amlodipine,557,Prime Medical Suppliers,8
+2026-02-07,M011,Amlodipine,971,National Pharma,7
+2026-03-09,M011,Amlodipine,774,HealthCare Distributors,7
+2026-04-08,M011,Amlodipine,534,National Pharma,9
+2026-05-08,M011,Amlodipine,744,HealthCare Distributors,3
+2026-06-07,M011,Amlodipine,574,National Pharma,8
+2026-07-07,M011,Amlodipine,872,HealthCare Distributors,8
+2026-08-06,M011,Amlodipine,950,MedSupply Pakistan,2
+2026-09-05,M011,Amlodipine,776,MedSupply Pakistan,2
+2026-10-05,M011,Amlodipine,621,National Pharma,7
+2026-11-04,M011,Amlodipine,532,MedSupply Pakistan,10
+2024-12-14,M012,Losartan,742,National Pharma,9
+2025-01-13,M012,Losartan,530,MedSupply Pakistan,10
+2025-02-12,M012,Losartan,574,HealthCare Distributors,3
+2025-03-14,M012,Losartan,361,National Pharma,7
+2025-04-13,M012,Losartan,441,Prime Medical Suppliers,9
+2025-05-13,M012,Losartan,364,City Pharma Wholesale,7
+2025-06-12,M012,Losartan,729,HealthCare Distributors,3
+2025-07-12,M012,Losartan,660,HealthCare Distributors,10
+2025-08-11,M012,Losartan,758,Prime Medical Suppliers,8
+2025-09-10,M012,Losartan,896,Prime Medical Suppliers,2
+2025-10-10,M012,Losartan,895,City Pharma Wholesale,4
+2025-11-09,M012,Losartan,863,City Pharma Wholesale,4
+2025-12-09,M012,Losartan,827,MedSupply Pakistan,9
+2026-01-08,M012,Losartan,377,City Pharma Wholesale,9
+2026-02-07,M012,Losartan,699,City Pharma Wholesale,2
+2026-03-09,M012,Losartan,871,City Pharma Wholesale,3
+2026-04-08,M012,Losartan,681,National Pharma,9
+2026-05-08,M012,Losartan,560,National Pharma,8
+2026-06-07,M012,Losartan,393,Prime Medical Suppliers,10
+2026-07-07,M012,Losartan,793,HealthCare Distributors,6
+2026-08-06,M012,Losartan,416,MedSupply Pakistan,8
+2026-09-05,M012,Losartan,309,Prime Medical Suppliers,3
+2026-10-05,M012,Losartan,895,Prime Medical Suppliers,7
+2026-11-04,M012,Losartan,334,MedSupply Pakistan,2
+2024-12-14,M013,Vitamin C,446,HealthCare Distributors,2
+2025-01-13,M013,Vitamin C,312,MedSupply Pakistan,7
+2025-02-12,M013,Vitamin C,974,MedSupply Pakistan,5
+2025-03-14,M013,Vitamin C,532,Prime Medical Suppliers,3
+2025-04-13,M013,Vitamin C,837,HealthCare Distributors,5
+2025-05-13,M013,Vitamin C,580,MedSupply Pakistan,8
+2025-06-12,M013,Vitamin C,582,National Pharma,6
+2025-07-12,M013,Vitamin C,691,National Pharma,9
+2025-08-11,M013,Vitamin C,841,Prime Medical Suppliers,5
+2025-09-10,M013,Vitamin C,570,National Pharma,8
+2025-10-10,M013,Vitamin C,323,National Pharma,5
+2025-11-09,M013,Vitamin C,468,MedSupply Pakistan,5
+2025-12-09,M013,Vitamin C,771,City Pharma Wholesale,5
+2026-01-08,M013,Vitamin C,400,City Pharma Wholesale,2
+2026-02-07,M013,Vitamin C,610,Prime Medical Suppliers,10
+2026-03-09,M013,Vitamin C,328,National Pharma,10
+2026-04-08,M013,Vitamin C,693,City Pharma Wholesale,7
+2026-05-08,M013,Vitamin C,780,HealthCare Distributors,10
+2026-06-07,M013,Vitamin C,737,Prime Medical Suppliers,6
+2026-07-07,M013,Vitamin C,386,City Pharma Wholesale,5
+2026-08-06,M013,Vitamin C,684,MedSupply Pakistan,4
+2026-09-05,M013,Vitamin C,761,MedSupply Pakistan,8
+2026-10-05,M013,Vitamin C,533,HealthCare Distributors,4
+2026-11-04,M013,Vitamin C,781,City Pharma Wholesale,10
+2024-12-14,M014,Vitamin D,571,National Pharma,6
+2025-01-13,M014,Vitamin D,729,National Pharma,7
+2025-02-12,M014,Vitamin D,518,MedSupply Pakistan,9
+2025-03-14,M014,Vitamin D,657,National Pharma,2
+2025-04-13,M014,Vitamin D,512,Prime Medical Suppliers,3
+2025-05-13,M014,Vitamin D,749,HealthCare Distributors,8
+2025-06-12,M014,Vitamin D,513,City Pharma Wholesale,2
+2025-07-12,M014,Vitamin D,842,MedSupply Pakistan,3
+2025-08-11,M014,Vitamin D,310,National Pharma,3
+2025-09-10,M014,Vitamin D,737,National Pharma,3
+2025-10-10,M014,Vitamin D,321,Prime Medical Suppliers,6
+2025-11-09,M014,Vitamin D,434,Prime Medical Suppliers,3
+2025-12-09,M014,Vitamin D,331,MedSupply Pakistan,4
+2026-01-08,M014,Vitamin D,724,MedSupply Pakistan,9
+2026-02-07,M014,Vitamin D,984,City Pharma Wholesale,8
+2026-03-09,M014,Vitamin D,754,HealthCare Distributors,6
+2026-04-08,M014,Vitamin D,754,National Pharma,3
+2026-05-08,M014,Vitamin D,547,MedSupply Pakistan,2
+2026-06-07,M014,Vitamin D,422,National Pharma,4
+2026-07-07,M014,Vitamin D,795,National Pharma,7
+2026-08-06,M014,Vitamin D,759,National Pharma,8
+2026-09-05,M014,Vitamin D,427,National Pharma,10
+2026-10-05,M014,Vitamin D,382,National Pharma,6
+2026-11-04,M014,Vitamin D,927,MedSupply Pakistan,8
+2024-12-14,M015,Calcium,818,MedSupply Pakistan,8
+2025-01-13,M015,Calcium,491,MedSupply Pakistan,8
+2025-02-12,M015,Calcium,613,Prime Medical Suppliers,6
+2025-03-14,M015,Calcium,743,City Pharma Wholesale,4
+2025-04-13,M015,Calcium,557,Prime Medical Suppliers,9
+2025-05-13,M015,Calcium,951,HealthCare Distributors,7
+2025-06-12,M015,Calcium,801,National Pharma,10
+2025-07-12,M015,Calcium,800,HealthCare Distributors,8
+2025-08-11,M015,Calcium,629,National Pharma,5
+2025-09-10,M015,Calcium,867,City Pharma Wholesale,5
+2025-10-10,M015,Calcium,602,Prime Medical Suppliers,10
+2025-11-09,M015,Calcium,565,MedSupply Pakistan,6
+2025-12-09,M015,Calcium,744,City Pharma Wholesale,4
+2026-01-08,M015,Calcium,682,City Pharma Wholesale,9
+2026-02-07,M015,Calcium,900,Prime Medical Suppliers,7
+2026-03-09,M015,Calcium,458,Prime Medical Suppliers,5
+2026-04-08,M015,Calcium,772,Prime Medical Suppliers,9
+2026-05-08,M015,Calcium,852,City Pharma Wholesale,7
+2026-06-07,M015,Calcium,990,Prime Medical Suppliers,6
+2026-07-07,M015,Calcium,400,MedSupply Pakistan,7
+2026-08-06,M015,Calcium,438,MedSupply Pakistan,10
+2026-09-05,M015,Calcium,990,MedSupply Pakistan,6
+2026-10-05,M015,Calcium,706,Prime Medical Suppliers,8
+2026-11-04,M015,Calcium,938,City Pharma Wholesale,5
+2024-12-14,M016,Cough Syrup,763,City Pharma Wholesale,4
+2025-01-13,M016,Cough Syrup,768,National Pharma,6
+2025-02-12,M016,Cough Syrup,677,HealthCare Distributors,3
+2025-03-14,M016,Cough Syrup,990,HealthCare Distributors,10
+2025-04-13,M016,Cough Syrup,980,City Pharma Wholesale,5
+2025-05-13,M016,Cough Syrup,544,Prime Medical Suppliers,6
+2025-06-12,M016,Cough Syrup,898,National Pharma,9
+2025-07-12,M016,Cough Syrup,749,Prime Medical Suppliers,9
+2025-08-11,M016,Cough Syrup,388,City Pharma Wholesale,7
+2025-09-10,M016,Cough Syrup,806,Prime Medical Suppliers,6
+2025-10-10,M016,Cough Syrup,649,HealthCare Distributors,5
+2025-11-09,M016,Cough Syrup,627,Prime Medical Suppliers,4
+2025-12-09,M016,Cough Syrup,832,MedSupply Pakistan,8
+2026-01-08,M016,Cough Syrup,444,Prime Medical Suppliers,5
+2026-02-07,M016,Cough Syrup,445,City Pharma Wholesale,8
+2026-03-09,M016,Cough Syrup,903,Prime Medical Suppliers,4
+2026-04-08,M016,Cough Syrup,926,HealthCare Distributors,2
+2026-05-08,M016,Cough Syrup,561,HealthCare Distributors,5
+2026-06-07,M016,Cough Syrup,869,Prime Medical Suppliers,4
+2026-07-07,M016,Cough Syrup,664,City Pharma Wholesale,5
+2026-08-06,M016,Cough Syrup,564,HealthCare Distributors,6
+2026-09-05,M016,Cough Syrup,714,National Pharma,8
+2026-10-05,M016,Cough Syrup,958,MedSupply Pakistan,3
+2026-11-04,M016,Cough Syrup,512,City Pharma Wholesale,4
+2024-12-14,M017,Antacid,646,Prime Medical Suppliers,8
+2025-01-13,M017,Antacid,436,MedSupply Pakistan,9
+2025-02-12,M017,Antacid,767,HealthCare Distributors,8
+2025-03-14,M017,Antacid,490,MedSupply Pakistan,10
+2025-04-13,M017,Antacid,300,MedSupply Pakistan,4
+2025-05-13,M017,Antacid,363,Prime Medical Suppliers,6
+2025-06-12,M017,Antacid,561,HealthCare Distributors,9
+2025-07-12,M017,Antacid,533,HealthCare Distributors,6
+2025-08-11,M017,Antacid,902,Prime Medical Suppliers,7
+2025-09-10,M017,Antacid,436,National Pharma,5
+2025-10-10,M017,Antacid,927,National Pharma,8
+2025-11-09,M017,Antacid,869,MedSupply Pakistan,7
+2025-12-09,M017,Antacid,905,Prime Medical Suppliers,7
+2026-01-08,M017,Antacid,526,National Pharma,2
+2026-02-07,M017,Antacid,747,MedSupply Pakistan,6
+2026-03-09,M017,Antacid,485,MedSupply Pakistan,8
+2026-04-08,M017,Antacid,651,City Pharma Wholesale,8
+2026-05-08,M017,Antacid,683,Prime Medical Suppliers,7
+2026-06-07,M017,Antacid,764,MedSupply Pakistan,7
+2026-07-07,M017,Antacid,461,Prime Medical Suppliers,5
+2026-08-06,M017,Antacid,539,Prime Medical Suppliers,10
+2026-09-05,M017,Antacid,885,Prime Medical Suppliers,2
+2026-10-05,M017,Antacid,534,City Pharma Wholesale,4
+2026-11-04,M017,Antacid,555,National Pharma,7
+2024-12-14,M018,ORS,815,Prime Medical Suppliers,9
+2025-01-13,M018,ORS,569,Prime Medical Suppliers,5
+2025-02-12,M018,ORS,318,City Pharma Wholesale,6
+2025-03-14,M018,ORS,316,MedSupply Pakistan,5
+2025-04-13,M018,ORS,827,HealthCare Distributors,4
+2025-05-13,M018,ORS,769,HealthCare Distributors,5
+2025-06-12,M018,ORS,751,National Pharma,9
+2025-07-12,M018,ORS,601,City Pharma Wholesale,3
+2025-08-11,M018,ORS,951,MedSupply Pakistan,9
+2025-09-10,M018,ORS,945,National Pharma,2
+2025-10-10,M018,ORS,673,MedSupply Pakistan,10
+2025-11-09,M018,ORS,755,National Pharma,10
+2025-12-09,M018,ORS,747,MedSupply Pakistan,5
+2026-01-08,M018,ORS,869,Prime Medical Suppliers,3
+2026-02-07,M018,ORS,670,Prime Medical Suppliers,8
+2026-03-09,M018,ORS,595,MedSupply Pakistan,3
+2026-04-08,M018,ORS,847,HealthCare Distributors,2
+2026-05-08,M018,ORS,363,Prime Medical Suppliers,3
+2026-06-07,M018,ORS,571,HealthCare Distributors,9
+2026-07-07,M018,ORS,397,Prime Medical Suppliers,4
+2026-08-06,M018,ORS,542,HealthCare Distributors,6
+2026-09-05,M018,ORS,772,National Pharma,6
+2026-10-05,M018,ORS,569,MedSupply Pakistan,7
+2026-11-04,M018,ORS,877,MedSupply Pakistan,6
+2024-12-14,M019,Salbutamol,747,National Pharma,6
+2025-01-13,M019,Salbutamol,348,MedSupply Pakistan,6
+2025-02-12,M019,Salbutamol,988,Prime Medical Suppliers,2
+2025-03-14,M019,Salbutamol,449,HealthCare Distributors,9
+2025-04-13,M019,Salbutamol,559,MedSupply Pakistan,2
+2025-05-13,M019,Salbutamol,950,National Pharma,8
+2025-06-12,M019,Salbutamol,693,National Pharma,9
+2025-07-12,M019,Salbutamol,624,MedSupply Pakistan,5
+2025-08-11,M019,Salbutamol,935,Prime Medical Suppliers,6
+2025-09-10,M019,Salbutamol,667,Prime Medical Suppliers,3
+2025-10-10,M019,Salbutamol,578,City Pharma Wholesale,10
+2025-11-09,M019,Salbutamol,865,City Pharma Wholesale,2
+2025-12-09,M019,Salbutamol,820,Prime Medical Suppliers,5
+2026-01-08,M019,Salbutamol,823,HealthCare Distributors,3
+2026-02-07,M019,Salbutamol,638,HealthCare Distributors,3
+2026-03-09,M019,Salbutamol,413,MedSupply Pakistan,7
+2026-04-08,M019,Salbutamol,983,HealthCare Distributors,6
+2026-05-08,M019,Salbutamol,564,City Pharma Wholesale,10
+2026-06-07,M019,Salbutamol,941,Prime Medical Suppliers,10
+2026-07-07,M019,Salbutamol,414,National Pharma,4
+2026-08-06,M019,Salbutamol,423,National Pharma,10
+2026-09-05,M019,Salbutamol,762,National Pharma,9
+2026-10-05,M019,Salbutamol,354,HealthCare Distributors,9
+2026-11-04,M019,Salbutamol,585,Prime Medical Suppliers,3
+2024-12-14,M020,Multivitamin,555,MedSupply Pakistan,5
+2025-01-13,M020,Multivitamin,553,Prime Medical Suppliers,3
+2025-02-12,M020,Multivitamin,320,National Pharma,2
+2025-03-14,M020,Multivitamin,759,MedSupply Pakistan,6
+2025-04-13,M020,Multivitamin,419,City Pharma Wholesale,4
+2025-05-13,M020,Multivitamin,929,HealthCare Distributors,2
+2025-06-12,M020,Multivitamin,610,MedSupply Pakistan,4
+2025-07-12,M020,Multivitamin,803,National Pharma,9
+2025-08-11,M020,Multivitamin,905,HealthCare Distributors,8
+2025-09-10,M020,Multivitamin,311,MedSupply Pakistan,3
+2025-10-10,M020,Multivitamin,648,City Pharma Wholesale,8
+2025-11-09,M020,Multivitamin,799,National Pharma,5
+2025-12-09,M020,Multivitamin,356,MedSupply Pakistan,10
+2026-01-08,M020,Multivitamin,329,MedSupply Pakistan,5
+2026-02-07,M020,Multivitamin,355,MedSupply Pakistan,4
+2026-03-09,M020,Multivitamin,446,Prime Medical Suppliers,8
+2026-04-08,M020,Multivitamin,552,National Pharma,10
+2026-05-08,M020,Multivitamin,552,National Pharma,5
+2026-06-07,M020,Multivitamin,815,HealthCare Distributors,2
+2026-07-07,M020,Multivitamin,952,National Pharma,8
+2026-08-06,M020,Multivitamin,744,HealthCare Distributors,5
+2026-09-05,M020,Multivitamin,813,HealthCare Distributors,5
+2026-10-05,M020,Multivitamin,931,City Pharma Wholesale,4
+2026-11-04,M020,Multivitamin,733,HealthCare Distributors,7
+2024-12-14,M021,Eye Drops,774,MedSupply Pakistan,10
+2025-01-13,M021,Eye Drops,984,HealthCare Distributors,6
+2025-02-12,M021,Eye Drops,626,MedSupply Pakistan,4
+2025-03-14,M021,Eye Drops,575,MedSupply Pakistan,10
+2025-04-13,M021,Eye Drops,667,City Pharma Wholesale,8
+2025-05-13,M021,Eye Drops,900,City Pharma Wholesale,7
+2025-06-12,M021,Eye Drops,987,Prime Medical Suppliers,9
+2025-07-12,M021,Eye Drops,668,HealthCare Distributors,6
+2025-08-11,M021,Eye Drops,436,MedSupply Pakistan,4
+2025-09-10,M021,Eye Drops,515,City Pharma Wholesale,4
+2025-10-10,M021,Eye Drops,545,City Pharma Wholesale,6
+2025-11-09,M021,Eye Drops,381,MedSupply Pakistan,4
+2025-12-09,M021,Eye Drops,877,HealthCare Distributors,2
+2026-01-08,M021,Eye Drops,820,City Pharma Wholesale,5
+2026-02-07,M021,Eye Drops,656,MedSupply Pakistan,8
+2026-03-09,M021,Eye Drops,618,MedSupply Pakistan,10
+2026-04-08,M021,Eye Drops,423,Prime Medical Suppliers,2
+2026-05-08,M021,Eye Drops,723,Prime Medical Suppliers,8
+2026-06-07,M021,Eye Drops,758,Prime Medical Suppliers,10
+2026-07-07,M021,Eye Drops,856,City Pharma Wholesale,6
+2026-08-06,M021,Eye Drops,702,National Pharma,10
+2026-09-05,M021,Eye Drops,782,MedSupply Pakistan,10
+2026-10-05,M021,Eye Drops,487,Prime Medical Suppliers,10
+2026-11-04,M021,Eye Drops,391,City Pharma Wholesale,5

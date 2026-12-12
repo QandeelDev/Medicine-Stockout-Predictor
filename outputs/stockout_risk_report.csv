@@ -1,0 +1,22 @@
+medicine_id,medicine_name,forecast_date,data_through,forecast_freshness,predicted_demand,supplier_name,lead_time_days,current_stock,expected_lead_time_demand,safety_stock,required_stock,shortage_quantity,reorder_quantity,stockout_risk,inventory_note
+M001,Paracetamol,2026-12-13,2026-12-12,Sales data through 2026-12-12,6,qandeel,5,119,30,12,42,0,0,LOW RISK,Updated after recorded delivery
+M002,Ibuprofen,2026-12-01,2026-11-30,Sales data through 2026-11-30,6,City Pharma Wholesale,9,75,54,12,66,0,0,LOW RISK,Simulated opening stock; live updates applied
+M003,Amoxicillin,2026-12-01,2026-11-30,Sales data through 2026-11-30,21,MedSupply Pakistan,6,133,126,42,168,35,35,MEDIUM RISK,Simulated opening stock; live updates applied
+M004,Azithromycin,2026-12-01,2026-11-30,Sales data through 2026-11-30,23,HealthCare Distributors,9,346,207,46,253,0,0,LOW RISK,Simulated opening stock; live updates applied
+M005,Cetirizine,2026-12-01,2026-11-30,Sales data through 2026-11-30,23,MedSupply Pakistan,5,252,115,46,161,0,0,LOW RISK,Simulated opening stock; live updates applied
+M006,Loratadine,2026-12-01,2026-11-30,Sales data through 2026-11-30,12,HealthCare Distributors,8,93,96,24,120,27,27,HIGH RISK,Simulated opening stock; live updates applied
+M007,Omeprazole,2026-12-01,2026-11-30,Sales data through 2026-11-30,16,National Pharma,4,237,64,32,96,0,0,LOW RISK,Simulated opening stock; live updates applied
+M008,Pantoprazole,2026-12-01,2026-11-30,Sales data through 2026-11-30,22,National Pharma,4,172,88,44,132,0,0,LOW RISK,Simulated opening stock; live updates applied
+M009,Metformin,2026-12-01,2026-11-30,Sales data through 2026-11-30,11,MedSupply Pakistan,3,118,33,22,55,0,0,LOW RISK,Simulated opening stock; live updates applied
+M010,Glimepiride,2026-12-01,2026-11-30,Sales data through 2026-11-30,8,National Pharma,8,53,64,16,80,27,27,HIGH RISK,Simulated opening stock; live updates applied
+M011,Amlodipine,2026-12-01,2026-11-30,Sales data through 2026-11-30,7,MedSupply Pakistan,10,116,70,14,84,0,0,LOW RISK,Simulated opening stock; live updates applied
+M012,Losartan,2026-12-01,2026-11-30,Sales data through 2026-11-30,15,MedSupply Pakistan,2,150,30,30,60,0,0,LOW RISK,Simulated opening stock; live updates applied
+M013,Vitamin C,2026-12-01,2026-11-30,Sales data through 2026-11-30,16,City Pharma Wholesale,10,136,160,32,192,56,56,HIGH RISK,Simulated opening stock; live updates applied
+M014,Vitamin D,2026-12-01,2026-11-30,Sales data through 2026-11-30,15,MedSupply Pakistan,8,232,120,30,150,0,0,LOW RISK,Simulated opening stock; live updates applied
+M015,Calcium,2026-12-01,2026-11-30,Sales data through 2026-11-30,14,City Pharma Wholesale,5,135,70,28,98,0,0,LOW RISK,Simulated opening stock; live updates applied
+M016,Cough Syrup,2026-12-01,2026-11-30,Sales data through 2026-11-30,22,City Pharma Wholesale,4,255,88,44,132,0,0,LOW RISK,Simulated opening stock; live updates applied
+M017,Antacid,2026-12-01,2026-11-30,Sales data through 2026-11-30,23,National Pharma,7,137,161,46,207,70,70,HIGH RISK,Simulated opening stock; live updates applied
+M018,ORS,2026-12-01,2026-11-30,Sales data through 2026-11-30,6,MedSupply Pakistan,6,86,36,12,48,0,0,LOW RISK,Simulated opening stock; live updates applied
+M019,Salbutamol,2026-12-01,2026-11-30,Sales data through 2026-11-30,13,Prime Medical Suppliers,3,143,39,26,65,0,0,LOW RISK,Simulated opening stock; live updates applied
+M020,Multivitamin,2026-12-01,2026-11-30,Sales data through 2026-11-30,24,HealthCare Distributors,7,165,168,48,216,51,51,HIGH RISK,Simulated opening stock; live updates applied
+M021,Eye Drops,2026-12-01,2026-11-30,Sales data through 2026-11-30,23,City Pharma Wholesale,5,344,115,46,161,0,0,LOW RISK,Simulated opening stock; live updates applied
