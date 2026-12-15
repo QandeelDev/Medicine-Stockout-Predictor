@@ -20,3 +20,16 @@ __pycache__/
 # Private raw data
 data/raw/*
 !data/raw/.gitkeep
+
+# Local backup and debugging files
+app_backup*.py
+app_before_*.py
+app_complete.txt
+check_stock.py
+compare_inventory.py
+fix_stock.py
+inspect_*.py
+restore_demo_stock.py
+src/database_before_stock_protection.py
+src/inventory_backup*.py
+src/check_predictions.py

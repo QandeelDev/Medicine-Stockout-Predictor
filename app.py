@@ -111,45 +111,119 @@ def get_data(table):
         return pd.DataFrame()
 
 
-def update_medicine_stock(medicine_id, quantity, operation):
+def update_medicine_stock(
+    medicine_id,
+    quantity,
+    operation,
+    adjustment_reason
+):
     try:
+        if operation not in ("Add", "Remove", "Set"):
+            return False, "Invalid stock operation."
+
+        quantity = int(quantity)
+
+        if quantity < 0:
+            return False, "Quantity cannot be negative."
+
+        if operation in ("Add", "Remove") and quantity == 0:
+            return False, "Quantity must be greater than zero."
+
+        adjustment_reason = str(adjustment_reason).strip()
+        normalized_reason = " ".join(adjustment_reason.lower().split())
+
+        invalid_reasons = {
+            "no reason", "none", "nothing", "n/a", "na",
+            "test", "testing", "abc", "xyz", "no idea", "not sure"
+        }
+
+        if (
+            normalized_reason in invalid_reasons
+            or len(adjustment_reason) < 10
+            or len(adjustment_reason.split()) < 2
+        ):
+            return False, (
+                "Please provide a meaningful reason with at least "
+                "two words and 10 characters."
+            )
+
         with get_connection() as conn:
             current = conn.execute(
-                "SELECT current_stock FROM medicines WHERE medicine_id = ?",
+                """
+                SELECT current_stock
+                FROM medicines
+                WHERE medicine_id = ?
+                """,
                 (medicine_id,)
             ).fetchone()
 
             if current is None:
                 return False, "Medicine not found."
 
-            current_stock = int(current[0])
+            previous_stock = int(current[0])
+
+            if previous_stock < 0:
+                return False, "Invalid existing stock value."
 
             if operation == "Add":
-                new_stock = current_stock + quantity
+                new_stock = previous_stock + quantity
 
             elif operation == "Remove":
-                if quantity > current_stock:
+                if quantity > previous_stock:
                     return False, (
-                        "Cannot remove more units than available stock."
+                        f"Cannot remove {quantity} units. "
+                        f"Available stock: {previous_stock}"
                     )
-                new_stock = current_stock - quantity
+
+                new_stock = previous_stock - quantity
 
             else:
                 new_stock = quantity
 
+            if new_stock == previous_stock:
+                return False, "No stock change detected."
+
+            quantity_changed = abs(new_stock - previous_stock)
+
             conn.execute(
                 """
                 UPDATE medicines
-                SET current_stock = ?, stock_source = 'MANUALLY UPDATED'
+                SET current_stock = ?,
+                    stock_source = 'MANUALLY UPDATED'
                 WHERE medicine_id = ?
                 """,
                 (new_stock, medicine_id)
             )
 
-        return True, f"Stock updated successfully. New stock: {new_stock}"
+            conn.execute(
+                """
+                INSERT INTO inventory_adjustments (
+                    medicine_id,
+                    previous_stock,
+                    new_stock,
+                    adjustment_type,
+                    quantity_changed,
+                    adjustment_reason
+                )
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    medicine_id,
+                    previous_stock,
+                    new_stock,
+                    operation,
+                    quantity_changed,
+                    adjustment_reason
+                )
+            )
+
+        return True, (
+            f"Stock updated successfully: "
+            f"{previous_stock} -> {new_stock} units."
+        )
 
     except Exception as error:
-        return False, str(error)
+        return False, f"Stock update failed: {error}"
 
 
 def record_sale(medicine_id, sale_date, quantity, unit_price):
@@ -212,7 +286,24 @@ def record_delivery(
         if quantity <= 0:
             return False, "Delivery quantity must be greater than zero."
 
+        if lead_time < 0:
+            return False, "Lead time cannot be negative."
+
         with get_connection() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+
+            medicine = conn.execute(
+                """
+                SELECT current_stock
+                FROM medicines
+                WHERE medicine_id = ?
+                """,
+                (medicine_id,)
+            ).fetchone()
+
+            if medicine is None:
+                return False, "Medicine not found."
+
             conn.execute(
                 """
                 INSERT INTO deliveries
@@ -232,7 +323,8 @@ def record_delivery(
             conn.execute(
                 """
                 UPDATE medicines
-                SET current_stock = current_stock + ?
+                SET current_stock = current_stock + ?,
+                    stock_source = 'DELIVERY_UPDATED'
                 WHERE medicine_id = ?
                 """,
                 (quantity, medicine_id)
@@ -831,45 +923,141 @@ elif menu == "Medicine Inventory":
 
     medicine_options = medicines["medicine_id"].tolist()
 
-    with st.form("stock_update_form"):
+    if "stock_confirmation_version" not in st.session_state:
+        st.session_state["stock_confirmation_version"] = 0
 
-        selected_id = st.selectbox(
-            "Select medicine",
-            medicine_options,
-            format_func=lambda x: (
-                f"{x} - "
-                f"{medicines.loc[medicines['medicine_id'] == x, 'medicine_name'].iloc[0]}"
+    def reset_stock_confirmation():
+        st.session_state["stock_confirmation_version"] += 1
+
+    selected_id = st.selectbox(
+        "Select medicine",
+        medicine_options,
+        format_func=lambda x: (
+            f"{x} - "
+            f"{medicines.loc[medicines['medicine_id'] == x, 'medicine_name'].iloc[0]}"
+        ),
+        key="stock_medicine_select",
+        on_change=reset_stock_confirmation
+    )
+
+    selected_medicine = medicines[
+        medicines["medicine_id"] == selected_id
+    ].iloc[0]
+
+    current_stock = int(selected_medicine["current_stock"])
+
+    st.metric(
+        "Current Available Stock",
+        f"{current_stock} units"
+    )
+
+    operation = st.selectbox(
+        "Stock operation",
+        ["Add", "Remove", "Set"],
+        key="stock_operation_select",
+        on_change=reset_stock_confirmation
+    )
+
+    quantity = st.number_input(
+        "Quantity",
+        min_value=0,
+        step=1,
+        key="stock_quantity_input",
+        on_change=reset_stock_confirmation
+    )
+
+    reason_options = [
+        "Physical stock count correction",
+        "Damaged stock removed",
+        "Expired stock removed",
+        "New inventory received",
+        "Data entry correction",
+        "Other"
+    ]
+
+    selected_reason = st.selectbox(
+        "Reason for stock adjustment",
+        reason_options,
+        key="stock_adjustment_reason_type",
+        on_change=reset_stock_confirmation
+    )
+
+    if selected_reason == "Other":
+        adjustment_reason = st.text_area(
+            "Explain the reason",
+            placeholder="Describe why this stock adjustment is necessary.",
+            key="stock_adjustment_reason_other",
+            on_change=reset_stock_confirmation
+        )
+    else:
+        adjustment_reason = selected_reason
+
+    if operation == "Set" and quantity == 0:
+        st.warning(
+            "You are preparing to set this medicine's stock to ZERO. "
+            "Only continue if this matches a verified physical stock count."
+        )
+
+    version = st.session_state["stock_confirmation_version"]
+
+    confirm_stock = st.checkbox(
+        "I have checked the medicine and quantity and confirm this adjustment.",
+        key=f"confirm_stock_update_{version}"
+    )
+
+    confirm_zero = True
+
+    if operation == "Set" and quantity == 0:
+        confirm_zero = st.checkbox(
+            "I explicitly confirm setting this medicine's stock to ZERO.",
+            key=f"confirm_zero_stock_{version}"
+        )
+
+    if st.button(
+        "Confirm Stock Adjustment",
+        key="confirm_stock_adjustment_button",
+        type="primary"
+    ):
+
+        if (
+            selected_reason == "Other"
+            and (
+                len(adjustment_reason.strip()) < 10
+                or len(adjustment_reason.strip().split()) < 2
+                or " ".join(adjustment_reason.lower().split()) in {
+                    "no reason", "none", "nothing", "n/a", "na",
+                    "test", "testing", "abc", "xyz", "no idea", "not sure"
+                }
             )
-        )
+        ):
+            st.error(
+                "Please provide a meaningful explanation with at least "
+                "two words and 10 characters."
+            )
 
-        operation = st.selectbox(
-            "Stock operation",
-            ["Add", "Remove", "Set"]
-        )
+        elif not confirm_stock:
+            st.error("Please confirm the stock adjustment first.")
 
-        quantity = st.number_input(
-            "Quantity",
-            min_value=0,
-            step=1
-        )
+        elif not confirm_zero:
+            st.error("Explicit zero-stock confirmation is required.")
 
-        submitted = st.form_submit_button("Update Stock")
-
-        if submitted:
-
+        else:
             success, message = update_medicine_stock(
                 selected_id,
                 int(quantity),
-                operation
+                operation,
+                adjustment_reason
             )
 
             if success:
-                st.success(message)
+                st.session_state["stock_update_notice"] = message
+                st.session_state["stock_confirmation_version"] += 1
                 st.rerun()
-
             else:
                 st.error(message)
 
+    if "stock_update_notice" in st.session_state:
+        st.success(st.session_state.pop("stock_update_notice"))
 
 # =========================================================
 # SALES MANAGEMENT
@@ -1389,16 +1577,30 @@ elif menu == "Reports & Model Evaluation":
 
     section_title("Project Reports")
 
-    reports = [
-        ("Demand Predictions", PREDICTION_FILE),
-        ("Stock-out Risk Report", RISK_FILE),
-        ("Model Comparison", MODEL_FILE)
+    report_downloads = [
+        ("Demand Predictions", PREDICTION_FILE, "demand_predictions.csv"),
+        ("Stock-out Risk Report", RISK_FILE, "stockout_risk_report.csv"),
+        ("Model Comparison", MODEL_FILE, "model_comparison.csv")
     ]
 
-    for report_name, report_path in reports:
+    for report_name, report_path, download_name in report_downloads:
 
         if report_path.exists():
             st.success(f"{report_name}: Available")
+
+            try:
+                report_data = report_path.read_bytes()
+
+                st.download_button(
+                    f"Download {report_name} (CSV)",
+                    data=report_data,
+                    file_name=download_name,
+                    mime="text/csv",
+                    key=f"download_{download_name}"
+                )
+
+            except OSError as error:
+                st.error(f"Could not read {report_name}: {error}")
 
         else:
             st.warning(f"{report_name}: Not generated yet")
