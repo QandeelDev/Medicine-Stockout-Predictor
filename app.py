@@ -6,6 +6,8 @@ from datetime import date
 import pandas as pd
 import streamlit as st
 
+from src.database import initialize_database, import_project_data
+
 
 # =========================================================
 # PAGE CONFIGURATION
@@ -46,6 +48,16 @@ def load_css():
 
 
 load_css()
+
+
+@st.cache_resource
+def setup_application_database():
+    initialize_database()
+    import_project_data()
+    return True
+
+
+setup_application_database()
 
 
 # =========================================================
